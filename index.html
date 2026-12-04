@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b1c">
+  <meta name="description" content="A calm, atmospheric weather forecast for wherever you are." />
+  <title>Cloudline — The sky, right now</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <main class="weather-app" id="weatherApp" data-theme="dark" data-temp-band="mild">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="sky-grain" aria-hidden="true"></div>
+
+    <aside class="forecast-panel" aria-label="Weather details and forecast">
+      <header class="panel-heading">
+        <a class="brand" href="#top" aria-label="Cloudline home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>cloudline<span class="brand-period">.</span></span>
+        </a>
+        <button class="icon-button theme-button" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.3A8.6 8.6 0 0 1 8.7 3.6 8.7 8.7 0 1 0 20.4 15.3Z"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </header>
+
+      <section class="current-weather" aria-live="polite">
+        <div class="temperature-row">
+          <p class="temperature" id="temperature">--<span>°</span></p>
+          <div class="current-symbol" id="currentSymbol" aria-hidden="true">☁</div>
+        </div>
+        <p class="condition" id="condition">Gathering the forecast</p>
+        <p class="date-line" id="localDate">—</p>
+
+        <div class="metrics" aria-label="Current conditions">
+          <div class="metric"><span class="metric-icon" aria-hidden="true">↗</span><span class="metric-label">Wind</span><strong id="wind">—</strong></div>
+          <div class="metric"><span class="metric-icon" aria-hidden="true">◌</span><span class="metric-label">Humidity</span><strong id="humidity">—</strong></div>
+          <div class="metric"><span class="metric-icon" aria-hidden="true">◉</span><span class="metric-label">Visibility</span><strong id="visibility">—</strong></div>
+        </div>
+      </section>
+
+      <section class="daily-section" aria-labelledby="dailyHeading">
+        <div class="section-title-row">
+          <h2 id="dailyHeading">Next few days</h2>
+          <span class="section-kicker">OUTLOOK</span>
+        </div>
+        <div class="range-switch" role="group" aria-label="Forecast length">
+          <button type="button" class="range-button is-active" data-days="5" aria-pressed="true">5 days</button>
+          <button type="button" class="range-button" data-days="10" aria-pressed="false">10 days</button>
+          <button type="button" class="range-button" data-days="14" aria-pressed="false">14 days</button>
+        </div>
+        <div class="daily-list" id="dailyForecast" aria-live="polite">
+          <div class="forecast-placeholder">The forecast will appear here</div>
+        </div>
+      </section>
+
+      <footer class="panel-footer">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="updatedAt">Waiting for weather data</span>
+        <span class="footer-divider">·</span>
+        <span>Open-Meteo</span>
+      </footer>
+    </aside>
+
+    <section class="main-view" id="top" aria-label="Weather in the selected city">
+      <header class="topbar">
+        <div class="city-search" id="searchWrap">
+          <label class="sr-only" for="cityInput">Search city</label>
+          <span class="search-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <input id="cityInput" type="search" placeholder="Search any city…" autocomplete="off" spellcheck="false">
+          <button class="search-submit" type="button" id="searchButton" aria-label="Search city">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          </button>
+          <div class="suggestions" id="suggestions" role="listbox" aria-label="City suggestions" hidden></div>
+        </div>
+        <div class="top-actions">
+          <button class="location-button" type="button" id="locationButton">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2"/></svg>
+            <span>My location</span>
+          </button>
+          <div class="unit-switch" role="group" aria-label="Temperature units">
+            <button type="button" data-unit="celsius" class="unit-button is-active" aria-pressed="true">°C</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" data-unit="fahrenheit" class="unit-button" aria-pressed="false">°F</button>
+          </div>
+          <button class="favorite-button" id="favoriteButton" type="button" aria-pressed="false" aria-label="Save city to favorites" title="Save this city">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.8 4.8 0 0 1 8.8-2.3 4.8 4.8 0 0 1 8.8 2.3Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="location-label">
+        <span class="location-overline">YOUR WEATHER, RIGHT NOW</span>
+        <h1 id="cityName">Buenos Aires</h1>
+        <p id="countryName">Argentina <span class="location-separator">/</span> <span id="coordinates">34.60° S, 58.38° W</span></p>
+      </div>
+
+      <div class="weather-caption" aria-live="polite">
+        <p class="caption-condition" id="captionCondition">The sky is finding its rhythm.</p>
+        <p class="caption-subtitle" id="captionSubtitle">A little look at the hours ahead.</p>
+      </div>
+
+      <section class="hourly-section" aria-labelledby="hourlyHeading">
+        <div class="hourly-heading">
+          <h2 id="hourlyHeading">The hours ahead</h2>
+          <span class="hourly-day" id="hourlyDay">LOCAL TIME</span>
+        </div>
+        <div class="hourly-list" id="hourlyForecast" aria-live="polite">
+          <div class="hourly-placeholder">Hourly forecast loading…</div>
+        </div>
+      </section>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
